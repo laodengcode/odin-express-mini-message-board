@@ -6,11 +6,20 @@
   </head>
   <body>
     <h1><%= title %></h1>
+
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+      <ul>
+        <% errors.forEach(error => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+
     <form method="POST" action="/new">
       <label for="messageUser">User:</label>
-      <input type="text" name="messageUser" id="messageUser">
+      <input type="text" name="messageUser" id="messageUser" value="<%= typeof message === 'undefined' ? '' : message.messageUser %>">
       <label for="messageText">Message:</label>
-      <input type="text" name="messageText" id="messageText">
+      <input type="text" name="messageText" id="messageText" value="<%= typeof message === 'undefined' ? '' : message.messageText %>">
       <button type="submit">Submit</button>
     </form>
   </body>
