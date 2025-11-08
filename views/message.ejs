@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Message Details</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <h1>Message Details</h1>
+    <p>User: <%= message.user %></p>
+    <p>Message: <%= message.text %></p>
+    <p>Added: <%= message.added.toDateString() %></p>
+    <a href="/">Back to board</a>
+  </body>
+</html>
